@@ -13,7 +13,7 @@ http.createServer(async (req,res)=>{
   const r=await (url.pathname==='/api/market'?market:whatsapp).fetch(input);res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));return;
  }
  const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
- if(!['index.html','app.js'].includes(name)){res.writeHead(404);res.end('Not found');return;}
- res.writeHead(200,{'Content-Type':name.endsWith('.js')?'application/javascript':'text/html; charset=utf-8'});res.end(await fs.readFile(path.join('public',name)));
+ if(!['index.html','app.js','nthaka-market-logo.svg','fonts/inter-regular.woff','fonts/inter-bold.woff','fonts/manrope-bold.woff','fonts/inter-OFL.txt','fonts/manrope-OFL.txt'].includes(name)){res.writeHead(404);res.end('Not found');return;}
+ res.writeHead(200,{'Content-Type':name.endsWith('.js')?'application/javascript':name.endsWith('.svg')?'image/svg+xml':name.endsWith('.woff')?'font/woff':name.endsWith('.txt')?'text/plain; charset=utf-8':'text/html; charset=utf-8'});res.end(await fs.readFile(path.join('public',name)));
  }catch{res.writeHead(500);res.end('Request failed');}
 }).listen(port,'0.0.0.0',()=>console.log('NTHAKA preview listening on '+port));
