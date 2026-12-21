@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+
+.openai/
+.wrangler/
+.dev.vars
+.dev.vars.*

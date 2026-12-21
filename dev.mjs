@@ -1,0 +1,19 @@
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import market from './api/market.mjs';
+import whatsapp from './api/whatsapp.mjs';
+const port=Number(process.env.PORT||3000);
+http.createServer(async (req,res)=>{
+ try{
+ const url=new URL(req.url,'http://localhost:'+port);
+ if(['/api/market','/api/whatsapp'].includes(url.pathname)){
+  const chunks=[];for await(const chunk of req)chunks.push(chunk);
+  const input=new Request(url,{method:req.method,headers:req.headers,...(req.method==='GET'||req.method==='HEAD'?{}:{body:Buffer.concat(chunks)})});
+  const r=await (url.pathname==='/api/market'?market:whatsapp).fetch(input);res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));return;
+ }
+ const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
+ if(!['index.html','app.js'].includes(name)){res.writeHead(404);res.end('Not found');return;}
+ res.writeHead(200,{'Content-Type':name.endsWith('.js')?'application/javascript':'text/html; charset=utf-8'});res.end(await fs.readFile(path.join('public',name)));
+ }catch{res.writeHead(500);res.end('Request failed');}
+}).listen(port,'0.0.0.0',()=>console.log('NTHAKA preview listening on '+port));
