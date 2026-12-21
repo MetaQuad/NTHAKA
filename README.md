@@ -17,6 +17,8 @@ Try posting an offer, signing into Operations with `demo`, publishing it, creati
 5. Add the variables and secrets in Cloudflare Workers → your project → Settings → Variables and Secrets. Use Secret for credential values. This project has no actual credentials. Do not enter secrets in the source code.
 6. After a verified deployment and live backend setup, link the test URL from the NTHAKA website's Commerce button. The webhook path is `/api/whatsapp`. The Workers free tier has request and CPU limits; confirm real WhatsApp webhook behavior before accepting customer transactions.
 
+For an existing Worker, use Settings → Builds → Connect, choose `MetaQuad/NTHAKA` and `main`, and disable preview builds for this pilot. A new commit on `main` triggers the initial production build. Confirm the deployment and public route before sharing the URL.
+
 Official documentation: https://developers.cloudflare.com/workers/ci-cd/builds/ and https://developers.cloudflare.com/workers/platform/limits/.
 
 ## 3. Connect the existing NTHAKA Commerce Google Sheet
