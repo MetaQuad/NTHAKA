@@ -7,12 +7,12 @@ This is a portable, working pilot interface. It has two modes:
 
 ## 1. Try it locally
 Open the separate self-contained `NTHAKA_Farmers_Market_Demo.html` in Chrome or Edge. Alternatively, unpack this source archive, open terminal in the project folder, run `npm run dev` (Node 20+), and open http://localhost:3000. No npm dependencies are required.
-Try posting an offer, signing into Operations with `demo`, publishing it, creating a matched order, copying the tracking code and recording each stage of fulfilment. Demo data is stored on your device only.
+Try posting an offer in the public demo. Demo data is stored on your device only; the separate staff portal requires a configured live backend and staff key.
 
 ## 2. Host free on Cloudflare Workers
 1. Use the `MetaQuad/NTHAKA` repository. It contains only application source, synthetic demonstration data and instructions. Keep real `.env` files, keys and `.openai/` out of GitHub.
 2. Open the Cloudflare dashboard, select Workers & Pages → Create application → Import a Git repository / GitHub. Authorize access only to this repository. Select `MetaQuad/NTHAKA` and use the free Workers plan.
-3. Choose the project root and name `nthaka-farmers-market` (must match `wrangler.jsonc`). Set the deploy command to `npx wrangler deploy`; leave the build command blank. Cloudflare will use `worker.mjs` and the `public/` static assets.
+3. Choose the project root and name `market` (must match `wrangler.jsonc`). Set the deploy command to `npx wrangler deploy`; leave the build command blank. Cloudflare will use `worker.mjs` and the `public/` static assets.
 4. Deploy and open the assigned `workers.dev` address. No purchased domain is required. The interface remains in clearly marked demo mode until the live Sheets variables are configured. Test POST /api/market with `{"action":"config"}`; it should return `mode: demo` until you configure step 3 below.
 5. Add the variables and secrets in Cloudflare Workers → your project → Settings → Variables and Secrets. Use Secret for credential values. This project has no actual credentials. Do not enter secrets in the source code.
 6. After a verified deployment and live backend setup, link the test URL from the NTHAKA website's Commerce button. The webhook path is `/api/whatsapp`. The Workers free tier has request and CPU limits; confirm real WhatsApp webhook behavior before accepting customer transactions.
@@ -32,7 +32,7 @@ Open your private NTHAKA Commerce workbook in Google Sheets. Its URL and credent
    - SHEETS_API_SECRET — identical to the Apps Script property
    - OPERATIONS_KEY — a distinct random staff key of at least 16 characters
    - NTHAKA_WHATSAPP — official number in international digits, without + (confirm your preferred number)
-5. Redeploy. Verify the app explicitly shows **Live pilot** and open Operations with the new key. Submit a test listing, check the new row in Marketplace Listings, publish it and verify it appears publicly without names or phone numbers. Create a test match, verify Marketplace Orders and share its private tracking code only with the intended parties. Archive the test listings after testing.
+5. Redeploy. Verify the app explicitly shows **Live pilot** and open the separate staff portal with the configured key. Submit a test listing, check the new row in Marketplace Listings, publish it and verify it appears publicly without names or phone numbers. Create a test match, verify Marketplace Orders and share its private tracking code only with the intended parties. Archive the test listings after testing.
 6. Existing Commerce entries are NOT imported or overwritten. Staff can re-confirm the historical leads and submit them to the pilot. This prevents stale or duplicate advertisements.
 
 Generate secrets locally with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Generate each independently. Never write them into client JS or commit them to GitHub.
@@ -70,3 +70,12 @@ test.mjs — mocked integration tests.
 .env.example — environment variable names, no secrets.
 
 The pilot does not use Supabase.
+
+
+## Separate staff website
+
+The public marketplace has no staff link, interface, or staff actions in its JavaScript. The public `/api/market` endpoint accepts only config, listing, submission and tracking requests. The standalone staff portal uses `/api/admin`, which accepts staff actions only and validates the existing server-side `OPERATIONS_KEY`. Signing out clears private data from the staff UI.
+
+1. Deploy the existing `market` Worker from main (configuration `wrangler.jsonc`). The standalone `/admin/` URL is an unlinked fallback portal, protected at the API by the staff key.
+2. Deploy a second Worker with `npx wrangler deploy --config wrangler.admin.jsonc` (name `market-admin`). Its service binding targets the existing market Worker, so it does not need duplicated Sheets credentials or staff keys. When using Workers Builds, use that same deploy command for the second Worker.
+3. Verify the assigned admin URL, sign in with the existing key, and share the URL only with authorised staff. The staff site does not serve customer routes. Both interfaces reuse the existing Sheets backend. For additional access control, configure an identity-based access policy before publicly distributing the admin hostname; the URL itself is not a security control.
