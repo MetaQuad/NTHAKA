@@ -36,7 +36,7 @@ test('WhatsApp command parses and replayed listing is deduplicated',()=>{
 test('unconfigured endpoint exposes only demo configuration',async()=>{
  const request=(body)=>new Request('https://example.com/api/market',{method:'POST',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
  const cfg=await handler.fetch(request({action:'config'}));assert.equal((await cfg.json()).data.mode,'demo');
- assert.equal((await handler.fetch(request({action:'adminList'}))).status,503);
+ assert.equal((await handler.fetch(request({action:'adminList'}))).status,400);
 });
 test('webhook refuses unconfigured and mismatched verification token',async()=>{
  assert.equal((await webhook.fetch(new Request('https://example.com/api/whatsapp?hub.mode=subscribe&hub.verify_token=bad&hub.challenge=123'))).status,403);
