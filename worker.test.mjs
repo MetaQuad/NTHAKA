@@ -42,3 +42,6 @@ test('dedicated staff Worker forwards only staff routes',async()=>{
  assert.equal((await staff.fetch(new Request('https://staff.example/api/market'),env)).status,404);
  assert.equal(await (await staff.fetch(new Request('https://staff.example/api/admin',{method:'POST',body:'{}'}),env)).text(),'/api/admin');
 });
+
+test('listing route serves public shell and social metadata',async()=>{const r=await worker.fetch(new Request('https://market.example/listing/NF-123'),{ASSETS:{fetch:()=>new Response('<html><head><title>Market</title></head><body></body></html>')}});assert.equal(r.status,200);assert.match(await r.text(),/og:title/);});
+test('listing route rejects invalid identifiers',async()=>{const r=await worker.fetch(new Request('https://market.example/listing/a%2Fb'),{});assert.equal(r.status,400);});
