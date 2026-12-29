@@ -17,8 +17,8 @@
 
   <!-- Text -->
   <text x="500" y="535" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', 'Liberation Serif', serif" font-weight="bold" font-size="124" fill="#0b7a3b">NTHAKA</text>
-  <text x="500" y="605" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', 'Liberation Serif', serif" font-weight="bold" font-size="62" fill="#0b7a3b">Farmers Market</text>
-  <text x="500" y="665" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', 'Liberation Serif', serif" font-style="italic" font-size="32" fill="#c8202b">“From the Ridge. Fresh to the Market.”</text>
+  <text x="500" y="605" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', 'Liberation Serif', serif" font-weight="bold" font-size="62" fill="#0b7a3b">Market</text>
+  <text x="500" y="665" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', 'Liberation Serif', serif" font-style="italic" font-size="32" fill="#c8202b">“Agricultural trade, made reliable.”</text>
 
   <!-- Flags row: Kenya • Uganda • Tanzania • Ethiopia -->
   <!-- Kenya -->
