@@ -12,7 +12,7 @@ export default {
       if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return new Response('Invalid listing',{status:400});
       const url=new URL(request.url);
       const home=await env.ASSETS.fetch(new Request(new URL('/index.html',url),request));
-      let title='NTHAKA Farmers Market', description='View this wholesale produce listing on NTHAKA Farmers Market.';
+      let title='NTHAKA Market', description='View this wholesale produce listing on NTHAKA Market.';
       let status=200;
       try {
         const response=await market.fetch(new Request(new URL('/api/market',url),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list'})}),'public');
